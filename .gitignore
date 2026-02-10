@@ -1,0 +1,71 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Xcode / Swift
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.hmap
+*.ipa
+
+# SwiftPM
+.build/
+Packages/
+Package.resolved
+
+# Carthage / CocoaPods (혹시라도)
+Carthage/Build/
+Pods/
+
+# Temp / logs
+*.log
+*.tmp
+tmp/
+temp/
+*.swp
+
+# Archives / binaries (releases는 GitHub "Release assets"로 올리는 걸 권장)
+*.zip
+*.dmg
+*.pkg
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# App bundles & build outputs
+*.app
+*.dSYM
+*.xcarchive
+
+# Notarization / signing artifacts
+*.plist
+*.entitlements
+*.cer
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.csr
+
+# Environment / secrets
+.env
+.env.*
+*.local
+
+# Installer / disk image working dirs
+dist/
+release/
+build/
+out/
+
