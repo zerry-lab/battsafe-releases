@@ -37,12 +37,18 @@ Intel Macs are not supported due to a different SMC interface.
 
 ```bash
 brew tap zerry-lab/tap
-brew install --cask --no-quarantine battsafe
+brew install --cask battsafe
 ```
 
 ### Manual
 
 Download the latest `.zip` from [Releases](https://github.com/zerry-lab/battsafe-releases/releases), unzip, and drag `BattSafe.app` to `/Applications`.
+
+Since the app is ad-hoc signed (not notarized), you may need to remove the quarantine attribute:
+
+```bash
+xattr -cr /Applications/BattSafe.app
+```
 
 ## How It Works
 
@@ -87,10 +93,10 @@ make uninstall       # Remove app and helper daemon
 
 **"BattSafe can't be opened because Apple cannot check it for malicious software"**
 
-The app is not notarized (no Apple Developer Program signing). Reinstall with:
+The app is ad-hoc signed (no Apple Developer Program notarization). Remove the quarantine attribute:
 
 ```bash
-brew reinstall --cask --no-quarantine battsafe
+xattr -cr /Applications/BattSafe.app
 ```
 
 Or right-click the app → Open, then confirm in the dialog.
@@ -111,7 +117,7 @@ Then relaunch BattSafe — it will prompt to reinstall the helper.
 Make sure the helper is installed and running. Check with:
 
 ```bash
-sudo launchctl list | grep battsafe
+launchctl print system/com.cyj.battsafe.helper
 ```
 
 ## Localization
