@@ -40,15 +40,12 @@ brew tap zerry-lab/tap
 brew install --cask battsafe
 ```
 
+To reinstall an existing copy, quit BattSafe and run `brew reinstall --cask battsafe`.
+Open BattSafe again and approve the administrator prompt to register the helper.
+
 ### Manual
 
 Download the latest `.zip` from [Releases](https://github.com/zerry-lab/battsafe-releases/releases), unzip, and drag `BattSafe.app` to `/Applications`.
-
-Since the app is ad-hoc signed (not notarized), you may need to remove the quarantine attribute:
-
-```bash
-xattr -cr /Applications/BattSafe.app
-```
 
 ## How It Works
 
@@ -93,24 +90,16 @@ make uninstall       # Remove app and helper daemon
 
 **"BattSafe can't be opened because Apple cannot check it for malicious software"**
 
-The app is ad-hoc signed (no Apple Developer Program notarization). Remove the quarantine attribute:
-
-```bash
-xattr -cr /Applications/BattSafe.app
-```
-
-Or right-click the app → Open, then confirm in the dialog.
+BattSafe is ad-hoc signed and is not notarized. Check that the app came from
+the official release or the Homebrew tap above. If you trust this copy, try
+opening it, then go to **System Settings → Privacy & Security → Open Anyway**.
+See [Apple’s instructions for opening apps safely](https://support.apple.com/102445).
 
 **Helper tool not responding**
 
-Try removing and reinstalling the helper:
-
-```bash
-sudo rm /Library/PrivilegedHelperTools/com.cyj.battsafe.helper
-sudo rm /Library/LaunchDaemons/com.cyj.battsafe.helper.plist
-```
-
-Then relaunch BattSafe — it will prompt to reinstall the helper.
+If you just reinstalled BattSafe, quit any running copy and reopen the app.
+Approve the administrator prompt to register the helper. You can check its
+status with the command below.
 
 **Charge limit not being enforced**
 
