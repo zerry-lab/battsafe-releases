@@ -41,7 +41,7 @@ brew install --cask battsafe
 ```
 
 To reinstall an existing copy, quit BattSafe and run `brew reinstall --cask battsafe`.
-Open BattSafe again and approve the administrator prompt to register the helper.
+Open BattSafe after installing or reinstalling. It checks the helper automatically. Approve the macOS administrator prompt if it appears.
 
 ### Manual
 
@@ -97,9 +97,7 @@ See [Apple’s instructions for opening apps safely](https://support.apple.com/1
 
 **Helper tool not responding**
 
-If you just reinstalled BattSafe, quit any running copy and reopen the app.
-Approve the administrator prompt to register the helper. You can check its
-status with the command below.
+BattSafe starts recovery when it detects a lost connection. It checks that the helper responds before reporting success. If the helper is missing or needs replacement, macOS may ask for administrator approval. If you cancel or recovery fails, use **Retry Helper Installation** in the menu bar or setup window. BattSafe waits for your retry instead of repeating the prompt during the same outage.
 
 **Charge limit not being enforced**
 
